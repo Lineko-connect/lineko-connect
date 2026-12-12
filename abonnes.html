@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LINEKO Suivi abonnés</title><link rel="manifest" href="manifest-abonnes.json"><meta name="theme-color" content="#070A12"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{box-sizing:border-box;--bg:#f4f6f2;--cd:#fff;--tx:#17201a;--mu:#68736b;--pr:#0b7a4b;--pt:#fff;--bd:#dfe4dd;--rd:#c0392b;--am:#b7791f;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101411;--cd:#1a201c;--tx:#eef2ee;--mu:#9aa69d;--pr:#2fbf80;--pt:#07130d;--bd:#2a332d;--rd:#ef7a6c;--am:#e0b04a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101411;--cd:#1a201c;--tx:#eef2ee;--mu:#9aa69d;--pr:#2fbf80;--pt:#07130d;--bd:#2a332d;--rd:#ef7a6c;--am:#e0b04a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+header{padding:12px 16px;font-weight:700}
+header small{color:var(--mu);font-weight:400}
+main{flex:1;overflow-y:auto;padding:0 12px 16px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.g .card{margin:0}
+.btn{border:0;border-radius:10px;padding:10px 12px;background:var(--pr);color:var(--pt);font-weight:600;font-size:14px;text-decoration:none;text-align:center;display:inline-block}
+.btn.s{background:var(--bd);color:var(--tx)}
+.btn.r{background:var(--rd);color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.acts{display:flex;gap:8px;margin-top:10px}.acts>*{flex:1}
+.mu{color:var(--mu);font-size:13px}
+.big{font-size:24px;font-weight:700}
+.ok{color:var(--pr)}.rd{color:var(--rd)}.am{color:var(--am)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;margin:4px 0 8px}
+#sh{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;z-index:20}
+input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;text-align:left;height:50px}
+#tt{position:fixed;left:12px;right:12px;bottom:30px;background:#222;color:#fff;padding:12px;border-radius:10px;z-index:60;display:none;text-align:center}
+#sh>div{background:var(--cd);width:100%;border-radius:16px 16px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
+html:root:root:root{--bg:#070A12;--cd:#0E1633;--tx:#EEF1F8;--mu:#9AA6C4;--pr:#D49B27;--pt:#070A12;--bd:#25316A;--rd:#F08A7C;--am:#E8B84A;color-scheme:dark}header{background:linear-gradient(180deg,#102568,#070A12);border-bottom:1px solid #D49B2766}header img{height:24px;display:block}.mn{display:flex;flex-direction:column;gap:8px}.mn .p{display:flex;justify-content:space-between;align-items:center;width:100%;font-family:inherit}
+html{background:#070A12}
+body{background:radial-gradient(120% 55% at 50% -8%,#1a3a9a55,transparent 62%),#070A12;-webkit-tap-highlight-color:transparent;letter-spacing:.1px}
+header{position:sticky;top:0;z-index:5;padding:14px 18px;background:rgba(7,10,18,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,#D49B2788,transparent) 1}
+header img{height:22px}header small{font-size:12px;letter-spacing:.4px;color:#9AA6C4}
+main{padding:6px 14px 16px;scrollbar-width:none}main::-webkit-scrollbar{display:none}
+.card{background:linear-gradient(155deg,#121d46 0%,#0b1230 100%);border:1px solid rgba(212,155,57,.16);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 10px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.04)}
+.big{font-size:32px;font-weight:800;letter-spacing:-.6px;background:linear-gradient(90deg,#F6D98C,#D49B27);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.mu{color:#9AA6C4;font-size:12.5px}.row{padding:9px 0}.row+.row{border-top:1px solid rgba(154,166,196,.14)}
+.btn{background:linear-gradient(135deg,#EDBE4D,#C48A1E);color:#070A12;border-radius:14px;padding:13px 16px;font-weight:700;box-shadow:0 8px 18px rgba(212,155,39,.22);transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.97);filter:brightness(.95)}
+.btn.s{background:rgba(255,255,255,.06);color:#EEF1F8;border:1px solid rgba(255,255,255,.09);box-shadow:none}
+.btn.r{background:linear-gradient(135deg,#F09A8E,#D9695B);color:#1a0a08}
+.p{background:linear-gradient(155deg,#121d46,#0d1538);border:1px solid rgba(212,155,57,.14);border-radius:16px;padding:12px;transition:transform .12s,border-color .12s}
+.p:active{transform:scale(.97);border-color:#D49B27}
+nav{margin:4px 12px calc(10px + env(safe-area-inset-bottom,0px));padding:5px;gap:2px;border:1px solid rgba(212,155,57,.2);border-radius:24px;background:rgba(14,22,51,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+nav button{border-radius:18px;padding:10px 2px;font-size:12px;transition:background .15s}
+nav button.on{background:rgba(212,155,57,.17);color:#F3C95F;font-weight:700}
+input,select,textarea{background:rgba(255,255,255,.04);border:1px solid #25316A;border-radius:14px;padding:13px 14px;outline:0;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:#D49B27;box-shadow:0 0 0 3px rgba(212,155,39,.18)}
+.q button{border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(212,155,57,.3)}
+#sh{background:rgba(3,5,12,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#sh>div{background:linear-gradient(180deg,#121d46,#0a102b);border-radius:28px 28px 0 0;border-top:1px solid rgba(212,155,57,.3);box-shadow:0 -12px 40px rgba(0,0,0,.5)}
+#sh>div::before{content:"";display:block;width:42px;height:4px;border-radius:4px;background:#2c3a78;margin:-4px auto 14px}
+#lc,#lk{background:radial-gradient(110% 60% at 50% 0%,#1a3a9a66,transparent 65%),#070A12}
+#tt{background:#0E1633;border:1px solid rgba(212,155,57,.4);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.ok{color:#63D6A0}.g{gap:10px}.g .card{padding:14px}
+.dot{position:relative}.dot::after{content:"";position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#D49B27;box-shadow:0 0 0 2px #070A12}
+.x{position:sticky;top:0;float:right;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(212,155,57,.45);background:#0E1633;color:#F3C95F;font-size:18px;margin:-6px -4px 0 8px}.mn{display:flex;flex-direction:column;gap:8px}.mn .p{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;color:#EEF1F8;font-size:15px;font-family:inherit}.p small{display:block;color:#9AA6C4}
+</style></head><body>
+<header style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;align-items:center;gap:8px"><img src="logo.png" alt="LINEKO"><small>Suivi des abonnés</small></span><button id="gb" onclick="params()" style="border:0;background:none;font-size:20px" aria-label="Paramètres">⚙️</button></header>
+<main id="v"></main>
+<div id="sh"><div id="shc"></div></div><div id="tt"></div>
+<script src="backup.js"></script>
+<script>
+var S={subs:[],pay:[]};
+try{var raw=localStorage.getItem('lineko-subs');if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem('lineko-subs',JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(i){return document.getElementById(i)}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDays(d,n){return new Date(new Date(d).getTime()+n*864e5).toISOString().slice(0,10)}
+function left(s){return Math.round((new Date(s.until)-new Date(today()))/864e5)}
+function usd(n){return (Math.round(n*100)/100).toLocaleString('fr-FR')+' $'}
+function fd(d){return new Date(d).toLocaleDateString('fr-FR')}
+function uid(){return Date.now()+Math.floor(Math.random()*999)}
+function paidCount(s){return S.pay.filter(function(p){return p.sid===s.id}).length}
+function sheet(title,fields,ok,label){
+  var h='<h3 style="margin:0 0 8px">'+title+'</h3>';
+  fields.forEach(function(f,i){
+    h+='<label class="mu">'+f.l+'</label>';
+    if(f.t==='select')h+='<select id="f'+i+'">'+f.o.map(function(o){return'<option value="'+esc(o)+'">'+esc(o)+'</option>'}).join('')+'</select>';
+    else if(f.t==='area')h+='<textarea id="f'+i+'" rows="5">'+esc(f.v||'')+'</textarea>';
+    else h+='<input id="f'+i+'" type="'+(f.t||'text')+'" value="'+esc(f.v==null?'':f.v)+'">';
+  });
+  h+='<div class="acts"><button class="btn s" id="no">Annuler</button><button class="btn" id="go">'+(label||'Valider')+'</button></div>';
+  $('shc').innerHTML=h;$('sh').style.display='flex';
+  $('no').onclick=close;
+  $('go').onclick=function(){var v=fields.map(function(f,i){return $('f'+i).value});if(ok(v)!==false)close()};
+}
+function close(){$('sh').style.display='none'}
+function status(s){
+  var d=left(s),pc=paidCount(s);
+  if(d<0)return{t:'En retard de '+(-d)+' j',c:'rd',k:0};
+  if(d<=3)return{t:'À renouveler dans '+d+' j',c:'am',k:1};
+  return{t:pc?'À jour':'Essai gratuit',c:'ok',k:2};
+}
+function render(){
+  var m=today().slice(0,7),act=S.subs.filter(function(s){return left(s)>=0});
+  var payers=S.subs.filter(function(s){return paidCount(s)>0&&left(s)>=0});
+  var mrr=payers.reduce(function(t,s){return t+s.price},0);
+  var enc=S.pay.filter(function(p){return p.d.slice(0,7)===m}).reduce(function(t,p){return t+p.a},0);
+  var late=S.subs.filter(function(s){return left(s)<0}).length;
+  var h='<div class="g"><div class="card"><span class="mu">Revenu récurrent / mois</span><div class="big">'+usd(mrr)+'</div></div><div class="card"><span class="mu">Encaissé ce mois</span><div class="big">'+usd(enc)+'</div></div>'+
+  '<div class="card"><span class="mu">Marchands actifs</span><div class="big">'+act.length+'<span class="mu"> / '+S.subs.length+'</span></div></div><div class="card"><span class="mu">En retard</span><div class="big '+(late?'rd':'')+'">'+late+'</div></div></div>'+
+  '<div class="acts" style="margin:0 0 10px"><button class="btn" onclick="addS()">+ Marchand</button></div>';
+  if(!S.subs.length)h+='<div class="card mu">Ajoutez votre premier marchand. Le 1er mois est gratuit : l’échéance est fixée à 30 jours après le début.</div>';
+  S.subs.slice().sort(function(a,b){return status(a).k-status(b).k||left(a)-left(b)}).forEach(function(s){
+    var st=status(s),msg='Bonjour '+s.n+', votre abonnement LINEKO ('+s.price+' $/mois) arrive à échéance le '+fd(s.until)+'. Merci de payer par Mobile Money et de m’envoyer la capture. Merci 🙏';
+    var tel=(s.tel||'').replace(/\D/g,'');
+    h+='<div class="card"><div class="row"><b>'+esc(s.n)+'</b><span class="'+st.c+'"><b>'+st.t+'</b></span></div>'+
+    '<div class="mu">'+usd(s.price)+'/mois · échéance '+fd(s.until)+' · '+paidCount(s)+' paiement(s)</div>'+
+    '<div class="acts"><button class="btn" onclick="payS('+s.id+')">Paiement reçu</button><button class="btn s" onclick="codeS('+s.id+')">Code</button>'+
+    (tel?'<a class="btn s" target="_blank" rel="noopener" href="https://wa.me/'+tel+'?text='+encodeURIComponent(msg)+'">Rappel WhatsApp</a>':'')+
+    '<button class="btn s" style="flex:0 0 auto" onclick="editS('+s.id+')">⋯</button></div></div>';
+  });
+  $('v').innerHTML=h;var g=$('gb');if(g)g.classList.toggle('dot',LBK.due());
+}
+function addS(){
+  sheet('Nouveau marchand',[{l:'Nom de la boutique',v:''},{l:'WhatsApp avec indicatif (ex. 243812345678)',t:'number',v:''},{l:'ID boutique (affiché dans l’app du marchand)',t:'number',v:''},{l:'Prix mensuel ($)',t:'number',v:5},{l:'Date de début',t:'date',v:today()},{l:'Jours gratuits',t:'number',v:7}],function(v){
+    if(!v[0].trim()||!v[4])return false;
+    var dp=function(t){return String(t||'').replace(/\D/g,'').slice(-9)};var d=S.subs.find(function(x){return (dp(v[1])&&dp(x.tel)===dp(v[1]))||String(x.n).toLowerCase()===v[0].trim().toLowerCase()||(v[2]&&String(x.bid)===String(v[2]))});
+    if(d){if(!confirm('« '+d.n+' » existe déjà (même nom, numéro ou ID). Son essai gratuit est déjà utilisé. Créer cette fiche SANS jours gratuits ?'))return false;v[5]=0}
+    S.subs.push({id:uid(),n:v[0].trim(),tel:v[1],bid:v[2],price:+v[3]||0,start:v[4],until:addDays(v[4],+v[5]||0)});save();render();
+  });
+}
+function payS(id){
+  var s=S.subs.find(function(x){return x.id===id});
+  sheet('Paiement de '+esc(s.n),[{l:'Montant reçu ($)',t:'number',v:s.price},{l:'Moyen',t:'select',o:['Mobile Money','Espèces']}],function(v){
+    var a=+v[0];if(!(a>0))return false;
+    S.pay.push({id:uid(),sid:id,d:today(),a:a,m:v[1]});
+    var base=left(s)<0?today():s.until;
+    s.until=addDays(base,30*Math.max(1,Math.round(a/(s.price||a))));
+    save();render();setTimeout(function(){codeS(id)},50);
+  },'Enregistrer');
+}
+function editS(id){
+  var s=S.subs.find(function(x){return x.id===id});
+  sheet('Modifier '+esc(s.n),[{l:'Nom',v:s.n},{l:'WhatsApp',t:'number',v:s.tel},{l:'ID boutique',t:'number',v:s.bid||''},{l:'Prix mensuel ($)',t:'number',v:s.price},{l:'Échéance',t:'date',v:s.until}],function(v){
+    if(!v[0].trim()||!v[4])return false;
+    s.n=v[0].trim();s.tel=v[1];s.bid=v[2];s.price=+v[3]||0;s.until=v[4];save();render();
+  });
+  var b=document.createElement('button');b.className='btn r';b.style.cssText='width:100%;margin-top:8px';b.textContent='Supprimer ce marchand';
+  b.onclick=function(){S.subs=S.subs.filter(function(x){return x.id!==id});S.pay=S.pay.filter(function(p){return p.sid!==id});save();close();render()};
+  $('shc').appendChild(b);
+}
+var SECRET='LNK-7f3a9c';
+function hs(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36).toUpperCase().padStart(5,'0').slice(-5)}
+function mkCode(id,until){var y=until.slice(2).replace(/-/g,'');return id+'-'+y+'-'+hs(id+y+SECRET)}
+function toast(m){var t=$('tt');t.textContent=m;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(function(){t.style.display='none'},3500)}
+function codeS(id){
+  var s=S.subs.find(function(x){return x.id===id});
+  if(!s)return;
+  if(!s.bid){toast('Ajoutez d’abord l’ID boutique (bouton ⋯)');return}
+  var c=mkCode(String(s.bid).trim(),s.until),tel=(s.tel||'').replace(/\D/g,'');
+  var msg='Bonjour '+s.n+', merci ! Votre code d’activation LINEKO : '+c+' (valable jusqu’au '+fd(s.until)+'). Saisissez-le dans Bilan > Saisir un code.';
+  sheet('Code pour '+esc(s.n),[{l:'Valable jusqu’au '+fd(s.until),t:'area',v:c}],function(){},'Fermer');
+  if(tel){var a=document.createElement('a');a.className='btn';a.style.cssText='display:block;margin-top:8px';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+tel+'?text='+encodeURIComponent(msg);a.textContent='Envoyer le code par WhatsApp';$('shc').appendChild(a)}var pb=document.createElement('button');pb.className='btn s';pb.style.cssText='width:100%;margin-top:8px';pb.textContent='PIN oublié ? Code de déblocage';pb.onclick=function(){pinCode(id)};$('shc').appendChild(pb)
+}
+function pinCode(id){var s=S.subs.find(function(x){return x.id===id});if(!s)return;if(!s.bid){toast('Ajoutez d’abord l’ID boutique (bouton ⋯)');return}
+ var y=today().slice(2).replace(/-/g,''),b=String(s.bid).trim(),c=b+'-'+y+'-'+hs(b+y+SECRET+'PIN'),tel=(s.tel||'').replace(/\D/g,''),msg='Bonjour '+s.n+', voici votre code de déblocage LINEKO : '+c+' (valable aujourd’hui). Saisissez-le dans « PIN oublié ? ». Vos données sont conservées.';
+ sheet('Déblocage PIN : '+esc(s.n),[{l:'Code valable aujourd’hui seulement',t:'area',v:c}],function(){},'Fermer');
+ if(tel){var a=document.createElement('a');a.className='btn';a.style.cssText='display:block;margin-top:8px';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+tel+'?text='+encodeURIComponent(msg);a.textContent='Envoyer le code par WhatsApp';$('shc').appendChild(a)}}
+function shut(){$('sh').style.display='none'}
+$('sh').addEventListener('click',function(e){if(e.target===this)shut()});
+function params(){$('shc').innerHTML='<button class="x" onclick="shut()" aria-label="Fermer">✕</button><img src="logo.png" alt="LINEKO" style="height:30px;display:block;margin:0 0 4px"><h3 style="margin:6px 0 10px">Paramètres</h3><div class="mn"><button class="p" onclick="LBK.open()"><span>Sauvegarde et restauration<small>'+LBK.status()+'</small></span><b>›</b></button></div><p class="mu" style="text-align:center;margin-top:12px">LINEKO Suivi des abonnés · usage privé</p><div class="acts"><button class="btn s" onclick="shut()">Fermer</button></div>';$('sh').style.display='flex'}
+function bk(){
+  sheet('Sauvegarde',[{l:'Copiez ce texte pour sauvegarder, ou collez-en un pour restaurer',t:'area',v:JSON.stringify(S)}],function(v){
+    try{var n=JSON.parse(v[0]);if(n&&n.subs)S={subs:n.subs,pay:n.pay||[]}}catch(e){toast('Sauvegarde invalide');return false}
+    save();render();
+  },'Restaurer');
+}
+LBK.init({name:'lineko-abonnes',get:function(){return S},has:function(){return S.subs.length>0},ok:function(n){return n&&n.subs},set:function(n){S={subs:n.subs,pay:n.pay||[]};save();render();toast('Données restaurées')}});
+render();
+</script></body></html>
